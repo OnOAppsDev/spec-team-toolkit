@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-11-29
+
+### Added
+
+- `lld-web-backend-spec`: project profile, fixed once per project and recorded where the project keeps its cross-document decisions (or, when there is none, at the top of Appendix A in every document): new or existing system, internal contracts and DB schema in the LLD or in the development team's Detail Design, fixed or varying layers.
+- `lld-web-backend-spec`: every scenario (`SC-xx`) has a type row (user interaction, scheduled or event-triggered background process) and, when scheduled, a schedule row.
+- `lld-web-backend-spec`: new section 5.5 initial values, and an optional end-to-end process diagram at the top of 3.1 (asked yes/no first, like the sequence diagram).
+
+### Changed
+
+- `lld-web-backend-spec`: the document body holds only what the client approves and what development and QA build from. Sources and source-reading rules move from section 2 to Appendix A (section 2 becomes the legend), the development-readiness table moves from 3.4 to Appendix B, and closed items move to Appendix C instead of staying in their lists.
+- `lld-web-backend-spec`: affected layers (was 3.2) become a table inside 3.1, only when layers vary between the project's documents; out of scope becomes 3.2.
+- `lld-web-backend-spec`: 5.3 becomes interfaces and API contracts — a table of external interfaces with what happens when each is unavailable, then internal contracts only when the profile puts them in the LLD (the "(מוצע)" rules apply only then). 5.4 becomes the data model; the "חדש / קיים" column and migration line appear only for an existing system. Integrations (was 5.5) merge into 5.3.
+- Existing documents in the old structure still pass `trace_check.py` (it checks IDs, not section numbers). A document reopened for a new version moves to the new structure, keeping its IDs.
+
 ## [0.6.1] - 2026-11-15
 
 ### Fixed
